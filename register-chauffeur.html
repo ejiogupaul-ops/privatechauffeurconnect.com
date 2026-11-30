@@ -507,6 +507,7 @@ function toggleCountryDrop(prefix){
 }
 function selectCountry(prefix,code,name,isActive){
   document.getElementById(prefix+'-country-dropdown').classList.remove('open');
+  if(code==='NG'){ window.location.href='/register-chauffeur-ng.html'; return; }
   if(!isActive){
     document.getElementById('cs-modal-msg').textContent=t('common.reg.coming_soon_msg', {country: name});
     document.getElementById('cs-modal-overlay').classList.add('open');

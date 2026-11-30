@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register as a Chauffeur — Nigeria — Private Chauffeur Connect</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta name="description" content="Join Private Chauffeur Connect Nigeria as a professional chauffeur. Get consistent bookings, earn great money, and build a career on your own terms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent:   #4a90e2;
+      --accent2:  #6aaef5;
+      --dark:     #080c14;
+      --dark2:    #0c1020;
+      --dark3:    #101828;
+      --border:   rgba(74,144,226,.2);
+      --text:     #e8eef8;
+      --muted:    #708098;
+      --gold:     #c9a84c;
+      --ng-green: #008751;
+      --ng-green2:#00a060;
+      --red:      #e94560;
+    }
+    html { scroll-behavior: smooth; scrollbar-color: #1a2030 #080c14; scrollbar-width: thin; overflow-x: clip; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; overflow-x: clip; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(8,10,18,.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74,144,226,.12);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 110px;
+    }
+    .nav-logo-img {
+      height: 95px; width: auto; object-fit: contain;
+      mix-blend-mode: screen; filter: brightness(1.25) contrast(1.1) saturate(1.1);
+      -webkit-mask-image: linear-gradient(to right, black 78%, transparent 95%);
+      mask-image: linear-gradient(to right, black 78%, transparent 95%);
+    }
+    .nav-back { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; transition: color .2s; }
+    .nav-back:hover { color: var(--accent); }
+    .nav-back svg { width: 16px; height: 16px; }
+    @media (max-width: 600px) { nav { padding: 0 16px; height: 80px; } .nav-logo-img { height: 68px; } }
+
+    /* HERO */
+    .hero {
+      margin-top: 110px;
+      background: linear-gradient(135deg, #080c14 0%, #0d1428 55%, #060a10 100%);
+      border-bottom: 1px solid rgba(74,144,226,.14);
+      padding: 0; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(0,135,81,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; padding: 72px 48px 64px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 56px 24px 48px; } }
+    @media (max-width: 600px) { .hero { margin-top: 80px; } }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,135,81,.12); border: 1px solid rgba(0,135,81,.4);
+      border-radius: 40px; padding: 6px 16px; margin-bottom: 22px;
+      font-size: 11px; color: var(--ng-green2); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4.5vw, 52px); color: #fff; line-height: 1.12; margin-bottom: 18px; }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+    .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--accent); font-weight: 700; }
+    .hero-stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .hero-visual {
+      background: linear-gradient(160deg, rgba(74,144,226,.07), rgba(74,144,226,.02));
+      border: 1px solid rgba(74,144,226,.2); border-radius: 20px; padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hv-label-top { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 2px; }
+    .hv-row { display: flex; align-items: flex-start; gap: 14px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 12px; padding: 14px 16px; }
+    .hv-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .hv-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .hv-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .hv-badge { background: rgba(74,144,226,.1); border: 1px solid rgba(74,144,226,.25); border-radius: 20px; padding: 8px 16px; font-size: 12px; color: var(--accent); font-weight: 600; text-align: center; }
+
+    /* FORM SECTION */
+    .form-section { max-width: 600px; margin: 0 auto; padding: 60px 24px 80px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3.5vw, 38px); color: #fff; margin-bottom: 32px; line-height: 1.2; }
+
+    .ng-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(0,135,81,.1); border: 1px solid rgba(0,135,81,.3);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;
+    }
+    .ng-flag { font-size: 24px; }
+    .ng-banner-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+    .ng-banner-text strong { color: var(--ng-green2); }
+
+    .reg-card {
+      background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border: 1px solid rgba(74,144,226,.18); border-radius: 20px; padding: 36px 32px;
+    }
+    @media (max-width: 500px) { .reg-card { padding: 24px 18px; } }
+
+    .access-err { display: none; background: rgba(233,69,96,.12); border: 1px solid rgba(233,69,96,.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; color: #ff7c94; }
+    .access-err.show { display: block; }
+
+    .form-field { margin-bottom: 20px; }
+    .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .5px; margin-bottom: 8px; text-transform: uppercase; }
+    .form-field input, .form-field select {
+      width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(74,144,226,.2);
+      border-radius: 10px; padding: 13px 16px; font-size: 15px; color: var(--text);
+      font-family: 'Inter', sans-serif; outline: none; transition: border-color .2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-field input:focus, .form-field select:focus { border-color: var(--accent); }
+    .form-field input::placeholder { color: #3a4860; }
+    .form-field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23708098' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+    .form-field select option { background: #101828; color: var(--text); }
+
+    .country-fixed {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(0,135,81,.08); border: 1px solid rgba(0,135,81,.25);
+      border-radius: 10px; padding: 13px 16px; font-size: 15px; color: var(--text);
+    }
+    .country-fixed .flag { font-size: 18px; }
+    .country-fixed .country-name { font-weight: 600; }
+    .country-fixed .country-lock { font-size: 11px; color: var(--muted); margin-left: auto; }
+
+    .phone-wrap { display: flex; gap: 10px; align-items: stretch; }
+    .phone-prefix {
+      background: rgba(0,135,81,.1); border: 1px solid rgba(0,135,81,.25);
+      border-radius: 10px; padding: 0 14px; font-size: 15px; color: var(--ng-green2);
+      font-weight: 600; white-space: nowrap; display: flex; align-items: center; min-width: 72px;
+    }
+    .phone-wrap input { flex: 1; }
+
+    .field-hint { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 48px; }
+    .pw-eye { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; color: var(--muted); padding: 4px; }
+
+    /* LIABILITY / TC */
+    .liability-box { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 0; overflow: hidden; margin-bottom: 20px; }
+    .liability-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; user-select: none; }
+    .liability-header span { font-size: 13px; font-weight: 600; color: var(--text); }
+    .liability-toggle { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+    .liability-body { display: none; padding: 0 20px 16px; }
+    .liability-body.open { display: block; }
+    .liability-section-lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin: 16px 0 8px; }
+    .plain-english { background: rgba(74,144,226,.06); border-left: 2px solid rgba(74,144,226,.4); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 10px; }
+    .pe-label { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+    .plain-english p { font-size: 13px; color: var(--text); line-height: 1.6; }
+    .legal-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+    .consent-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; user-select: none; }
+    .consent-box { width: 18px; height: 18px; border: 2px solid rgba(74,144,226,.4); border-radius: 4px; flex-shrink: 0; margin-top: 1px; transition: all .2s; }
+    .consent-box.checked { background: var(--accent); border-color: var(--accent); }
+    .consent-box.checked::after { content: '✓'; display: block; color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 14px; }
+    .consent-row p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .submit-btn {
+      width: 100%; padding: 16px; border: none; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+      font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: opacity .2s, transform .1s; margin-top: 8px;
+    }
+    .submit-btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+    .switch-link { font-size: 13px; color: var(--muted); text-align: center; }
+    .switch-link a { color: var(--accent); }
+    .switch-link a:hover { text-decoration: underline; }
+
+    .access-success { display: none; text-align: center; padding: 24px 0; }
+    .s-icon { font-size: 48px; margin-bottom: 16px; }
+    .access-success h4 { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 14px; }
+    .access-success p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid rgba(255,255,255,.07); padding: 32px 24px; text-align: center; }
+    .footer-inner { max-width: 900px; margin: 0 auto; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 16px; }
+    .footer-links a { font-size: 13px; color: var(--muted); transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+    footer p { font-size: 12px; color: #304050; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/"><img src="/logo.png" alt="Private Chauffeur Connect" class="nav-logo-img" /></a>
+  <a href="/register-chauffeur.html" class="nav-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Back
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🇳🇬 For Professional Chauffeurs · Nigeria</div>
+      <h1>Drive. Earn.<br><em>Build Your Career.</em></h1>
+      <p class="hero-sub">Join a growing network of professional chauffeurs across Nigeria. Get consistent bookings, earn great money, and work on your own terms — all through one platform.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">500+</div><div class="lbl">Active Chauffeurs</div></div>
+        <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Booking Support</div></div>
+        <div class="hero-stat"><div class="num">4.9★</div><div class="lbl">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-label-top">Why join PCC Nigeria</div>
+      <div class="hv-row">
+        <div class="hv-icon">💰</div>
+        <div>
+          <div class="hv-title">Earn From Every Booking</div>
+          <div class="hv-sub">Earn from every completed booking. Get paid securely through the platform.</div>
+        </div>
+      </div>
+      <div class="hv-row">
+        <div class="hv-icon">📅</div>
+        <div>
+          <div class="hv-title">Work on Your Schedule</div>
+          <div class="hv-sub">Accept bookings that work for you. You choose when and how much you work.</div>
+        </div>
+      </div>
+      <div class="hv-row">
+        <div class="hv-icon">🤝</div>
+        <div>
+          <div class="hv-title">Steady Stream of Clients</div>
+          <div class="hv-sub">Access a steady stream of vehicle owners who need professional chauffeurs.</div>
+        </div>
+      </div>
+      <div class="hv-badge">Free to join · No upfront fees</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-section">
+  <p class="section-label">Create Your Account</p>
+  <h2 class="section-title">Create Your Chauffeur Account</h2>
+
+  <div class="ng-banner">
+    <span class="ng-flag">🇳🇬</span>
+    <div class="ng-banner-text">You are registering for <strong>Private Chauffeur Connect Nigeria</strong>. Your details are secured and verified in line with Nigerian regulations.</div>
+  </div>
+
+  <div class="reg-card">
+    <div id="chauffeur-form-area">
+      <div class="access-err" id="ch-err"></div>
+
+      <div class="form-field">
+        <label>Country</label>
+        <div class="country-fixed">
+          <span class="flag">🇳🇬</span>
+          <span class="country-name">Nigeria</span>
+          <span class="country-lock">Fixed</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>State</label>
+        <select id="ch-state">
+          <option value="">Select your state…</option>
+          <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+          <option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+          <option>Benue</option><option>Borno</option><option>Cross River</option>
+          <option>Delta</option><option>Ebonyi</option><option>Edo</option>
+          <option>Ekiti</option><option>Enugu</option><option>Federal Capital Territory (Abuja)</option>
+          <option>Gombe</option><option>Imo</option><option>Jigawa</option>
+          <option>Kaduna</option><option>Kano</option><option>Katsina</option>
+          <option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+          <option>Lagos</option><option>Nasarawa</option><option>Niger</option>
+          <option>Ogun</option><option>Ondo</option><option>Osun</option>
+          <option>Oyo</option><option>Plateau</option><option>Rivers</option>
+          <option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+          <option>Zamfara</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" id="ch-name" placeholder="Your full name" autocomplete="name" />
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" id="ch-email" placeholder="your@email.com" autocomplete="email" />
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <div class="phone-wrap">
+          <div class="phone-prefix">🇳🇬 +234</div>
+          <input type="tel" id="ch-phone" placeholder="801 234 5678" autocomplete="tel" inputmode="numeric" />
+        </div>
+        <p class="field-hint">Enter your number without the leading 0, e.g. 801 234 5678</p>
+      </div>
+      <div class="form-field">
+        <label>National Identification Number (NIN)</label>
+        <input type="text" id="ch-nin" placeholder="11-digit NIN" inputmode="numeric" maxlength="11" />
+        <p class="field-hint">Your 11-digit NIN issued by the National Identity Management Commission (NIMC).</p>
+      </div>
+      <div class="form-field">
+        <label>Bank Verification Number (BVN)</label>
+        <input type="text" id="ch-bvn" placeholder="11-digit BVN" inputmode="numeric" maxlength="11" />
+        <p class="field-hint">Your 11-digit BVN linked to your bank account. Dial *565*0# on your registered mobile to retrieve it.</p>
+      </div>
+      <div class="form-field">
+        <label>Nigerian Driver's Licence Number</label>
+        <input type="text" id="ch-licence" placeholder="e.g. ABC123456789" autocomplete="off" style="text-transform:uppercase;" />
+        <p class="field-hint">The number on your FRSC-issued driver's licence. This will be verified during your application review.</p>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="ch-pw" placeholder="Min. 8 characters" autocomplete="new-password" />
+          <button class="pw-eye" type="button" onclick="togglePw('ch-pw', this)" title="Show/hide">👁</button>
+        </div>
+      </div>
+
+      <!-- LIABILITY -->
+      <div class="liability-box">
+        <div class="liability-header" onclick="toggleLiability('ch-liability')">
+          <span>📋 Transfer of Liability Agreement</span>
+          <button class="liability-toggle" id="ch-liability-btn">▼ Read</button>
+        </div>
+        <div class="liability-body" id="ch-liability">
+          <div class="liability-section-lbl">Chauffeur Liability</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>While you're driving a vehicle owner's car on a booking, you're responsible for it. Any fines you receive, damage you cause, or problems arising from driving without the right documents are yours to deal with.</p>
+          </div>
+          <p class="legal-text">The chauffeur accepts full responsibility for any traffic violations or fines incurred during a booking; any damage to the vehicle during the booking; loss of income to the owner if the vehicle is seized; any liability from operating without a valid driving licence or appropriate authorisation.</p>
+          <div class="liability-section-lbl" style="margin-top:16px;">Vehicle Owner Liability</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>The owner must give you a vehicle that's legal and properly insured. Any fines the car gets when it's not on a booking are the owner's responsibility, not yours.</p>
+          </div>
+          <p class="legal-text">The vehicle owner is responsible for providing a roadworthy vehicle with valid road-worthiness certificate, road tax, and appropriate insurance; any fines received when the vehicle is not on a booking.</p>
+          <div class="liability-section-lbl" style="margin-top:16px;">Platform Role</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>We connect you with vehicle owners and manage the booking process. We're not your employer or insurer. If there's ever a dispute about damage or money, that's a matter between you and the owner to resolve directly.</p>
+          </div>
+          <p class="legal-text">Private Chauffeur Connect connects chauffeurs with vehicle owners. Any disputes over fines, damage, or money are between the chauffeur and vehicle owner directly. The platform is not liable for what happens during a booking.</p>
+        </div>
+        <div class="consent-row" onclick="toggleConsent('ch-liability-check')">
+          <div class="consent-box" id="ch-liability-check"></div>
+          <p>I have read and agree to the Transfer of Liability terms above</p>
+        </div>
+      </div>
+
+      <!-- T&C -->
+      <div class="liability-box">
+        <div class="liability-header" onclick="toggleLiability('ch-tc')">
+          <span>📜 Terms &amp; Conditions</span>
+          <button class="liability-toggle" id="ch-tc-btn">▼ Read</button>
+        </div>
+        <div class="liability-body" id="ch-tc">
+          <div class="liability-section-lbl">Use of Platform</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>Use the platform honestly and lawfully. Don't provide false information about yourself, and don't try to misuse the system in any way.</p>
+          </div>
+          <p class="legal-text">By registering you agree to use Private Chauffeur Connect solely for lawful purposes. You must not misuse the platform, impersonate others, or submit false information.</p>
+          <div class="liability-section-lbl" style="margin-top:16px;">Bookings &amp; Earnings</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>Your earnings from bookings are paid securely through the platform. You choose which bookings to accept. All bookings must be completed professionally and in accordance with these terms.</p>
+          </div>
+          <p class="legal-text">Payments are processed securely through the platform. Earnings are subject to the platform's commission structure. Chauffeurs must complete accepted bookings to the standard required.</p>
+          <div class="liability-section-lbl" style="margin-top:16px;">Account Responsibility</div>
+          <div class="plain-english">
+            <div class="pe-label">💬 In plain English</div>
+            <p>Keep your login details private. You're responsible for anything that happens under your account. If you break the platform rules, we may suspend or close your account.</p>
+          </div>
+          <p class="legal-text">You are responsible for maintaining the confidentiality of your account credentials. Private Chauffeur Connect reserves the right to suspend accounts that breach these terms.</p>
+        </div>
+        <div class="consent-row" onclick="toggleConsent('ch-tc-check')">
+          <div class="consent-box" id="ch-tc-check"></div>
+          <p>I have read and agree to the Terms &amp; Conditions of Private Chauffeur Connect</p>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="ch-btn" onclick="doRegister()" disabled>Join as a Chauffeur</button>
+      <p class="switch-link" style="margin-top:22px;">Already have an account? <a href="/login.html">Log in</a></p>
+      <p class="switch-link" style="margin-top:10px;">Registering as a Vehicle Owner? <a href="/register-owner-ng.html">Register here →</a></p>
+    </div>
+
+    <div class="access-success" id="chauffeur-success">
+      <div class="s-icon">✅</div>
+      <h4>Application Received!</h4>
+      <p>We've sent a verification link to <strong id="ch-success-email"></strong>.<br>
+      Click it to activate your chauffeur account. Our team will review your application and you'll be notified once approved.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about.html">About Us</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/delete-account.html" style="color:#e94560;opacity:.75;">Delete Your Account</a>
+    </div>
+    <p>© 2026 Private Chauffeur Connect Ltd. All rights reserved. Company No. 17332607 (England &amp; Wales).</p>
+  </div>
+</footer>
+
+<script>
+  const API = 'https://private-chauffeur-backend-production.up.railway.app/api';
+
+  function recheckBtn() {
+    const liab    = document.getElementById('ch-liability-check').classList.contains('checked');
+    const tc      = document.getElementById('ch-tc-check').classList.contains('checked');
+    const state   = document.getElementById('ch-state').value;
+    document.getElementById('ch-btn').disabled = !(liab && tc && state);
+  }
+  document.getElementById('ch-state').addEventListener('change', recheckBtn);
+
+  function togglePw(id, btn) {
+    const i = document.getElementById(id);
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁';
+  }
+  function toggleLiability(id) {
+    const b = document.getElementById(id);
+    const btn = document.getElementById(id + '-btn');
+    const open = b.classList.toggle('open');
+    if (btn) btn.textContent = open ? '▲ Hide' : '▼ Read';
+  }
+  function toggleConsent(id) {
+    document.getElementById(id).classList.toggle('checked');
+    recheckBtn();
+  }
+  function showErr(m) { const e = document.getElementById('ch-err'); e.textContent = m; e.classList.add('show'); }
+  function hideErr() { document.getElementById('ch-err').classList.remove('show'); }
+
+  async function doRegister() {
+    hideErr();
+    const name    = document.getElementById('ch-name').value.trim();
+    const email   = document.getElementById('ch-email').value.trim();
+    const rawPhone = document.getElementById('ch-phone').value.trim().replace(/\s+/g, '');
+    const nin     = document.getElementById('ch-nin').value.trim();
+    const bvn     = document.getElementById('ch-bvn').value.trim();
+    const licence = document.getElementById('ch-licence').value.trim().toUpperCase();
+    const pw      = document.getElementById('ch-pw').value;
+    const state   = document.getElementById('ch-state').value;
+
+    if (!state)  return showErr('Please select your state.');
+    if (!name || !email || !rawPhone || !pw) return showErr('Please fill in all required fields.');
+    if (pw.length < 8) return showErr('Password must be at least 8 characters.');
+    if (nin && !/^\d{11}$/.test(nin)) return showErr('NIN must be exactly 11 digits.');
+    if (bvn && !/^\d{11}$/.test(bvn)) return showErr('BVN must be exactly 11 digits.');
+
+    // Normalise phone: strip leading 0 if present, then prefix +234
+    const digits = rawPhone.replace(/^0/, '');
+    const phone  = '+234' + digits;
+
+    const btn = document.getElementById('ch-btn');
+    btn.disabled = true; btn.textContent = 'Creating account…';
+
+    const payload = JSON.stringify({
+      full_name: name, email, phone, password: pw,
+      role: 'chauffeur', country_code: 'NG', state,
+      nin:               nin     || undefined,
+      bvn:               bvn     || undefined,
+      ng_licence_number: licence || undefined,
+      liability_consent_at: new Date().toISOString(),
+      tc_consent_at:        new Date().toISOString(),
+    });
+
+    async function attempt() {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 30000);
+      try { return await fetch(`${API}/auth/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, signal: ctrl.signal }); }
+      finally { clearTimeout(t); }
+    }
+
+    try {
+      let res, wasRetry = false;
+      try { res = await attempt(); }
+      catch {
+        btn.textContent = 'Retrying…';
+        await new Promise(r => setTimeout(r, 3000));
+        wasRetry = true;
+        res = await attempt();
+      }
+      const data = await res.json();
+      function showSuccess(em) {
+        document.getElementById('ch-success-email').textContent = em;
+        document.getElementById('chauffeur-form-area').style.display = 'none';
+        document.getElementById('chauffeur-success').style.display = 'block';
+      }
+      if (res.ok) {
+        showSuccess(email);
+      } else if (wasRetry && (data.error || '').toLowerCase().includes('already exists')) {
+        showSuccess(email);
+      } else if ((data.error || '').toLowerCase().includes('already exists')) {
+        showErr('An account with this email already exists. Please log in instead.');
+      } else {
+        showErr(data.error || 'Registration failed. Please try again.');
+        btn.disabled = false; btn.textContent = 'Join as a Chauffeur';
+      }
+    } catch (err) {
+      showErr('Connection error. Please check your internet and try again.');
+      btn.disabled = false; btn.textContent = 'Join as a Chauffeur';
+    }
+  }
+</script>
+</body>
+</html>
