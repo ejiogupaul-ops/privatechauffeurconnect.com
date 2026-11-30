@@ -319,16 +319,6 @@
         <p class="field-hint">Enter your number without the leading 0, e.g. 801 234 5678</p>
       </div>
       <div class="form-field">
-        <label>National Identification Number (NIN)</label>
-        <input type="text" id="ow-nin" placeholder="11-digit NIN" inputmode="numeric" maxlength="11" />
-        <p class="field-hint">Your 11-digit NIN issued by the National Identity Management Commission (NIMC).</p>
-      </div>
-      <div class="form-field">
-        <label>Bank Verification Number (BVN)</label>
-        <input type="text" id="ow-bvn" placeholder="11-digit BVN" inputmode="numeric" maxlength="11" />
-        <p class="field-hint">Your 11-digit BVN linked to your bank account. Dial *565*0# on your registered mobile to retrieve it.</p>
-      </div>
-      <div class="form-field">
         <label>Password</label>
         <div class="pw-wrap">
           <input type="password" id="ow-pw" placeholder="Min. 8 characters" autocomplete="new-password" />
@@ -467,16 +457,12 @@
     const name  = document.getElementById('ow-name').value.trim();
     const email = document.getElementById('ow-email').value.trim();
     const rawPhone = document.getElementById('ow-phone').value.trim().replace(/\s+/g, '');
-    const nin   = document.getElementById('ow-nin').value.trim();
-    const bvn   = document.getElementById('ow-bvn').value.trim();
     const pw    = document.getElementById('ow-pw').value;
     const state = document.getElementById('ow-state').value;
 
     if (!state)  return showErr('Please select your state.');
     if (!name || !email || !rawPhone || !pw) return showErr('Please fill in all required fields.');
     if (pw.length < 8) return showErr('Password must be at least 8 characters.');
-    if (nin && !/^\d{11}$/.test(nin))  return showErr('NIN must be exactly 11 digits.');
-    if (bvn && !/^\d{11}$/.test(bvn))  return showErr('BVN must be exactly 11 digits.');
 
     // Normalise phone: strip leading 0 if present, then prefix +234
     const digits = rawPhone.replace(/^0/, '');
@@ -488,8 +474,6 @@
     const payload = JSON.stringify({
       full_name: name, email, phone, password: pw,
       role: 'owner', country_code: 'NG', state,
-      nin:  nin  || undefined,
-      bvn:  bvn  || undefined,
       liability_consent_at: new Date().toISOString(),
       tc_consent_at:        new Date().toISOString(),
     });
@@ -512,10 +496,9 @@
       }
       const data = await res.json();
       function showSuccess(em) {
-        document.getElementById('ow-success-email').textContent = em;
-        document.getElementById('owner-form-area').style.display = 'none';
-        document.getElementById('owner-success').style.display = 'block';
-        setTimeout(() => { window.location.href = '/owner.html?registered=1'; }, 4000);
+        setTimeout(() => {
+          window.location.href = '/verify-ng.html?role=owner&email=' + encodeURIComponent(em);
+        }, 800);
       }
       if (res.ok) {
         showSuccess(email);

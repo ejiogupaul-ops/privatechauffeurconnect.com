@@ -309,21 +309,6 @@
         <p class="field-hint">Enter your number without the leading 0, e.g. 801 234 5678</p>
       </div>
       <div class="form-field">
-        <label>National Identification Number (NIN)</label>
-        <input type="text" id="ch-nin" placeholder="11-digit NIN" inputmode="numeric" maxlength="11" />
-        <p class="field-hint">Your 11-digit NIN issued by the National Identity Management Commission (NIMC).</p>
-      </div>
-      <div class="form-field">
-        <label>Bank Verification Number (BVN)</label>
-        <input type="text" id="ch-bvn" placeholder="11-digit BVN" inputmode="numeric" maxlength="11" />
-        <p class="field-hint">Your 11-digit BVN linked to your bank account. Dial *565*0# on your registered mobile to retrieve it.</p>
-      </div>
-      <div class="form-field">
-        <label>Nigerian Driver's Licence Number</label>
-        <input type="text" id="ch-licence" placeholder="e.g. ABC123456789" autocomplete="off" style="text-transform:uppercase;" />
-        <p class="field-hint">The number on your FRSC-issued driver's licence. This will be verified during your application review.</p>
-      </div>
-      <div class="form-field">
         <label>Password</label>
         <div class="pw-wrap">
           <input type="password" id="ch-pw" placeholder="Min. 8 characters" autocomplete="new-password" />
@@ -458,17 +443,12 @@
     const name    = document.getElementById('ch-name').value.trim();
     const email   = document.getElementById('ch-email').value.trim();
     const rawPhone = document.getElementById('ch-phone').value.trim().replace(/\s+/g, '');
-    const nin     = document.getElementById('ch-nin').value.trim();
-    const bvn     = document.getElementById('ch-bvn').value.trim();
-    const licence = document.getElementById('ch-licence').value.trim().toUpperCase();
     const pw      = document.getElementById('ch-pw').value;
     const state   = document.getElementById('ch-state').value;
 
     if (!state)  return showErr('Please select your state.');
     if (!name || !email || !rawPhone || !pw) return showErr('Please fill in all required fields.');
     if (pw.length < 8) return showErr('Password must be at least 8 characters.');
-    if (nin && !/^\d{11}$/.test(nin)) return showErr('NIN must be exactly 11 digits.');
-    if (bvn && !/^\d{11}$/.test(bvn)) return showErr('BVN must be exactly 11 digits.');
 
     // Normalise phone: strip leading 0 if present, then prefix +234
     const digits = rawPhone.replace(/^0/, '');
@@ -480,9 +460,6 @@
     const payload = JSON.stringify({
       full_name: name, email, phone, password: pw,
       role: 'chauffeur', country_code: 'NG', state,
-      nin:               nin     || undefined,
-      bvn:               bvn     || undefined,
-      ng_licence_number: licence || undefined,
       liability_consent_at: new Date().toISOString(),
       tc_consent_at:        new Date().toISOString(),
     });
@@ -505,9 +482,9 @@
       }
       const data = await res.json();
       function showSuccess(em) {
-        document.getElementById('ch-success-email').textContent = em;
-        document.getElementById('chauffeur-form-area').style.display = 'none';
-        document.getElementById('chauffeur-success').style.display = 'block';
+        setTimeout(() => {
+          window.location.href = '/verify-ng.html?role=chauffeur&email=' + encodeURIComponent(em);
+        }, 800);
       }
       if (res.ok) {
         showSuccess(email);
